@@ -1,0 +1,82 @@
+[
+ {
+  "nombre": "MCU · Héroes",
+  "color": "#92D050",
+  "texto": "#000000",
+  "que": "Las películas del núcleo del universo de Marvel Studios: Iron Man, Thor, Capitán América, Hulk, Pantera Negra, Doctor Strange, Capitana Marvel, Guardianes de la Galaxia, Ant-Man, Shang-Chi y más. Cada héroe tiene aquí su historia propia antes de cruzarse con los demás.",
+  "conexion": "Es el tronco del MCU: todo lo demás (Avengers, series, Spider-Man de Tom Holland) se apoya en estas películas.",
+  "empezar": "Iron Man (2008) por estreno, o Captain America: The First Avenger si quieres seguir la cronología."
+ },
+ {
+  "nombre": "Avengers",
+  "color": "#0070C0",
+  "texto": "#FFFFFF",
+  "que": "Las películas en las que los héroes se juntan. Allí se cierran las historias que se venían contando por separado. Aquí también están las próximas, Doomsday y Secret Wars.",
+  "conexion": "Son los grandes cruces del MCU. Conviene haber visto antes al menos las películas de Iron Man, Thor, Capitán América y Hulk.",
+  "empezar": "The Avengers (2012). Infinity War y Endgame funcionan como un solo arco."
+ },
+ {
+  "nombre": "Spider-Man",
+  "color": "#FF0000",
+  "texto": "#FFFFFF",
+  "que": "Varias versiones de Spider-Man en universos distintos: la trilogía de Sam Raimi, la de Marc Webb, la de Tom Holland, las películas animadas del Spider-Verse y las series recientes.",
+  "conexion": "Solo las de Tom Holland forman parte del MCU. Spider-Man: No Way Home usa el multiverso para reunir a las versiones anteriores. El Spider-Verse es animado y va por su lado.",
+  "empezar": "Spider-Man: Homecoming para el MCU, o Spider-Man (2002) si quieres el recorrido completo."
+ },
+ {
+  "nombre": "X-Men",
+  "color": "#F8F200",
+  "texto": "#000000",
+  "que": "Los mutantes de Marvel. Incluye las películas de Fox (2000 a 2020), que tienen su propia línea de tiempo, y X-Men '97, la serie animada de Marvel Studios.",
+  "conexion": "Las películas de Fox eran un universo aparte. Deadpool & Wolverine empezó a conectar ese mundo con el MCU.",
+  "empezar": "X-Men (2000), o X-Men: First Class si prefieres empezar por los orígenes."
+ },
+ {
+  "nombre": "Deadpool",
+  "color": "#7B0000",
+  "texto": "#FFFFFF",
+  "que": "Tres películas con humor irreverente y violencia: las dos primeras de Fox y Deadpool & Wolverine, la tercera ya dentro del MCU.",
+  "conexion": "Deadpool & Wolverine usa la TVA y el multiverso para traer a este personaje y a Wolverine al MCU.",
+  "empezar": "Deadpool (2016). Ver la tercera sin las otras funciona, pero pierde chistes."
+ },
+ {
+  "nombre": "Calle (Daredevil / Punisher)",
+  "color": "#7030A0",
+  "texto": "#FFFFFF",
+  "que": "Los héroes urbanos y más oscuros de Nueva York: Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Defenders y The Punisher, creadas para Netflix. Hoy se consideran parte del MCU. Daredevil: Born Again continúa en Disney+. Aquí también están las películas antiguas de Daredevil, Elektra y Punisher, que no se conectan.",
+  "conexion": "Kingpin y Daredevil aparecen en Hawkeye, Echo y She-Hulk. Born Again retoma la historia de las series de Netflix.",
+  "empezar": "Daredevil (2015), la primera temporada."
+ },
+ {
+  "nombre": "Series MCU",
+  "color": "#FFC000",
+  "texto": "#000000",
+  "que": "Las series y especiales que amplían las películas, casi todas de Disney+: WandaVision, Loki, The Falcon and the Winter Soldier, Hawkeye, Moon Knight, Ms. Marvel y otras. Incluye las animadas como What If...? y las de ABC, como Agents of S.H.I.E.L.D.",
+  "conexion": "Algunas son importantes para entender películas posteriores. WandaVision antecede a Doctor Strange en el multiverso de la locura. Loki prepara el multiverso. Ms. Marvel enlaza con The Marvels.",
+  "empezar": "WandaVision o Loki, que son las de más peso en la historia."
+ },
+ {
+  "nombre": "4 Fantásticos",
+  "color": "#00B0F0",
+  "texto": "#000000",
+  "que": "La primera familia de Marvel. Hay varias versiones: las películas de los 2000, la de 2015 y The Fantastic Four: First Steps (2025).",
+  "conexion": "First Steps ocurre en un universo propio (Tierra-828), y su escena final lo conecta con el MCU principal.",
+  "empezar": "The Fantastic Four: First Steps, que es la única versión del MCU."
+ },
+ {
+  "nombre": "Villanos Sony",
+  "color": "#404040",
+  "texto": "#FFFFFF",
+  "que": "Películas del universo de Spider-Man de Sony sin Spider-Man: Venom, Morbius, Madame Web y Kraven.",
+  "conexion": "Casi no se conectan con el MCU. Tienen cameos mínimos, como Venom en el final de No Way Home y el Buitre en Morbius.",
+  "empezar": "Se pueden saltar sin perder nada del MCU. Venom (2018) es la más conocida."
+ },
+ {
+  "nombre": "Otros / Pre-MCU",
+  "color": "#FFFFFF",
+  "texto": "#000000",
+  "que": "Películas anteriores a 2008, como Blade, Hulk (2003) y Ghost Rider, y series de Hulu y Freeform como Runaways, Cloak & Dagger y Helstrom.",
+  "conexion": "No están conectadas con el MCU. Son curiosidad o historia de Marvel antes de Marvel Studios.",
+  "empezar": "Blade (1998), la más recordada."
+ }
+]

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  index.html = la ESTRUCTURA de la página (qué elementos existen).
+  - css/styles.css → cómo se ve (incluye modo claro y oscuro)
+  - js/app.js      → qué hace
+  - data/*.json    → los datos
+  Hay 5 vistas (Resumen, Fases, Multiverso, Cronología, Mundos) en este archivo;
+  el JavaScript muestra una sola a la vez.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maratón Marvel</title>
+
+  <!-- Este mini-script va ANTES de dibujar nada: decide el tema (claro/oscuro) para
+       que la página no parpadee. Usa lo que elegiste antes o, si no hay nada guardado,
+       la preferencia de tu sistema operativo. -->
+  <script>
+    (function () {
+      var tema;
+      try { tema = localStorage.getItem("maraton-marvel.tema"); } catch (e) {}
+      if (tema !== "claro" && tema !== "oscuro") {
+        tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+      }
+      document.documentElement.dataset.tema = tema;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="cabecera-fila">
+      <div>
+        <h1>Maratón Marvel</h1>
+        <p class="subtitulo">Qué ver, en qué orden y cómo se conecta todo.</p>
+      </div>
+      <button type="button" id="tema" class="boton-tema" aria-label="Cambiar entre modo claro y oscuro"></button>
+    </div>
+
+    <nav class="pestanas" role="tablist" aria-label="Vistas">
+      <button role="tab" id="tab-resumen" data-vista="resumen" aria-controls="vista-resumen">Resumen</button>
+      <button role="tab" id="tab-fases" data-vista="fases" aria-controls="vista-fases">Fases</button>
+      <button role="tab" id="tab-multiverso" data-vista="multiverso" aria-controls="vista-multiverso">Multiverso</button>
+      <button role="tab" id="tab-cronologia" data-vista="cronologia" aria-controls="vista-cronologia">Cronología</button>
+      <button role="tab" id="tab-mundos" data-vista="mundos" aria-controls="vista-mundos">Mundos</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Cifras generales (el JS las llena) -->
+    <dl class="cifras" aria-live="polite">
+      <div><dt>Registros</dt><dd id="cifra-registros"></dd></div>
+      <div><dt>Vistos</dt><dd id="cifra-vistos"></dd></div>
+      <div><dt>Avance</dt><dd id="cifra-avance"></dd></div>
+    </dl>
+    <div class="barra-general" aria-hidden="true"><span id="barra-general"></span></div>
+
+    <!-- VISTA: Resumen (todas las tarjetas con filtros) -->
+    <section id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen" hidden>
+      <div class="herramientas">
+        <label class="campo campo-busqueda">
+          <span>Buscar</span>
+          <input type="search" id="buscador" placeholder="Título, villano o elemento clave">
+        </label>
+        <div class="campo">
+          <span id="et-orden">Orden</span>
+          <div class="segmentos" role="group" aria-labelledby="et-orden">
+            <button type="button" data-orden="estreno">Por estreno</button>
+            <button type="button" data-orden="cronologia">Cronología</button>
+          </div>
+        </div>
+        <div class="campo">
+          <span id="et-estado">Estado</span>
+          <div class="segmentos" role="group" aria-labelledby="et-estado">
+            <button type="button" data-estado="">Todos</button>
+            <button type="button" data-estado="vistos">Vistos</button>
+            <button type="button" data-estado="pendientes">No vistos</button>
+          </div>
+        </div>
+        <div class="campo">
+          <span id="et-clase">Clasificación</span>
+          <div class="segmentos" role="group" aria-labelledby="et-clase">
+            <button type="button" data-clase="">Todo</button>
+            <button type="button" data-clase="Películas">Películas</button>
+            <button type="button" data-clase="Series">Series</button>
+            <button type="button" data-clase="Especiales">Especiales</button>
+          </div>
+        </div>
+        <label class="campo">
+          <span>Grupo</span>
+          <select id="filtro-grupo"><option value="">Todos</option></select>
+        </label>
+        <button type="button" id="limpiar" class="boton-texto">Quitar filtros</button>
+      </div>
+      <p class="conteo" id="conteo" aria-live="polite"></p>
+      <ul class="tarjetas" id="tarjetas"></ul>
+      <p class="vacio" id="vacio" hidden>No hay títulos con esos filtros.</p>
+    </section>
+
+    <!-- VISTA: Fases -->
+    <section id="vista-fases" role="tabpanel" aria-labelledby="tab-fases" hidden>
+      <p class="intro">Marvel Studios agrupa sus estrenos en fases. Las fases 1 a 3 forman la <strong>Saga del Infinito</strong> y las fases 4 a 6, la <strong>Saga del Multiverso</strong>. Las series de Netflix y las de ABC no están dentro de las fases oficiales.</p>
+      <nav class="saltos" id="saltos-fases" aria-label="Ir a una fase"></nav>
+      <div id="fases"></div>
+    </section>
+
+    <!-- VISTA: Multiverso -->
+    <section id="vista-multiverso" role="tabpanel" aria-labelledby="tab-multiverso" hidden>
+      <p class="intro">Cada universo es una versión distinta del mundo Marvel, con sus propios actores y reglas. La mayoría no se conectan entre sí. Elige uno o recórrelos todos.</p>
+      <div class="herramientas una-fila">
+        <label class="campo">
+          <span>Universo</span>
+          <select id="filtro-universo"><option value="">Todos</option></select>
+        </label>
+      </div>
+      <div id="multiverso"></div>
+    </section>
+
+    <!-- VISTA: Cronología -->
+    <section id="vista-cronologia" role="tabpanel" aria-labelledby="tab-cronologia" hidden>
+      <p class="intro">Aquí los títulos van en el orden en que <strong>ocurren</strong> las historias, no en el que se estrenaron. Por ejemplo, <em>Captain America: The First Avenger</em> se estrenó en 2011 pero transcurre en 1943. Solo aparece lo que pertenece a la línea de tiempo del MCU.</p>
+      <div id="linea"></div>
+    </section>
+
+    <!-- VISTA: Mundos (grupos de colores) -->
+    <section id="vista-mundos" role="tabpanel" aria-labelledby="tab-mundos" hidden>
+      <p class="intro">Marvel no es una sola historia. Son varios grupos de personajes, y no todos se conectan. Cada color de esta página es uno de ellos.</p>
+      <div class="mundos" id="mundos"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Tus marcas se guardan solo en este navegador. Más adelante tendrán cuenta de usuario.</p>
+  </footer>
+</body>
+</html>

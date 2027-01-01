@@ -1,0 +1,7 @@
+# Archivos que Git NO debe subir a GitHub.
+# Muy importante desde la etapa 3: aquí van las claves y contraseñas.
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
