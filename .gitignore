@@ -2,6 +2,8 @@
 # Muy importante desde la etapa 3: aquí van las claves y contraseñas.
 .env
 .env.*
+# Esta plantilla SÍ se sube: no contiene secretos
+!.env.example
 node_modules/
 .DS_Store
 Thumbs.db

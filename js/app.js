@@ -20,11 +20,21 @@ const filtros = { texto: "", grupo: "", estado: "", clase: "", orden: "estreno",
 // Etapa 4: los vistos pasan a la base de datos de cada usuario.
 const CLAVE_VISTOS = "maraton-marvel.vistos.v1";
 const CLAVE_TEMA = "maraton-marvel.tema";
+// Los pósters viven en los servidores de TMDB; en titulos.json solo guardamos la ruta final
+// (por ejemplo "/abc123.jpg"). "w342" es el tamaño (342 px de ancho), suficiente para una tarjeta.
+const BASE_POSTER = "https://image.tmdb.org/t/p/w342";
 const VISTAS = ["resumen", "fases", "multiverso", "cronologia", "mundos"];
 
 // Las fases de Marvel se agrupan en dos sagas
 const SAGA = { 1: "Saga del Infinito", 2: "Saga del Infinito", 3: "Saga del Infinito",
                4: "Saga del Multiverso", 5: "Saga del Multiverso", 6: "Saga del Multiverso" };
+
+// Íconos dibujados con SVG (en vez de caracteres de texto): se ven igual en cualquier
+// computador. Son constantes nuestras, no datos de usuarios, así que innerHTML es seguro aquí.
+const ICONOS = {
+  luna: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/>',
+  sol: '<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+};
 
 // --- 2. REFERENCIAS al HTML: buscamos cada elemento una sola vez por su id ---
 const $ = (id) => document.getElementById(id);
@@ -72,8 +82,17 @@ function prepararTema() {
     mostrarTextoTema();
   });
 }
+function crearIcono(nombre) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");   // decorativo: el texto ya dice qué hace el botón
+  svg.innerHTML = ICONOS[nombre];
+  return svg;
+}
 function mostrarTextoTema() {
-  el.tema.textContent = temaActual() === "oscuro" ? "☀ Modo claro" : "☾ Modo oscuro";
+  const oscuro = temaActual() === "oscuro";
+  // Si ya es oscuro, el botón ofrece volver al claro (sol), y al revés (luna)
+  el.tema.replaceChildren(crearIcono(oscuro ? "sol" : "luna"), oscuro ? "Modo claro" : "Modo oscuro");
 }
 
 // --- 5. VISTOS (localStorage) ---
@@ -212,12 +231,17 @@ function crearTarjeta(t, etiquetaNumero) {
 
   // Póster: si el dato trae imagen la usamos; si no, un bloque de color con el título
   const poster = crear("div", "poster");
+  const sinImagen = () => crear("span", "sin-imagen", t.titulo);
   if (t.poster) {
     const img = crear("img");
-    img.src = t.poster; img.alt = `Póster de ${t.titulo}`; img.loading = "lazy";
+    img.src = BASE_POSTER + t.poster;
+    img.alt = `Póster de ${t.titulo}`;
+    img.loading = "lazy";                       // descarga la imagen solo cuando se acerca a la pantalla
+    // Si la imagen no carga (sin internet, ruta rota), volvemos al bloque de color
+    img.addEventListener("error", () => img.replaceWith(sinImagen()));
     poster.append(img);
   } else {
-    poster.append(crear("span", "sin-imagen", t.titulo));
+    poster.append(sinImagen());
   }
 
   const cuerpo = crear("div", "tarjeta-cuerpo");

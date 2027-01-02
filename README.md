@@ -8,14 +8,16 @@ Proyecto de aprendizaje: frontend → base de datos → API → usuarios.
 - `css/styles.css` – aspecto, con modo claro y oscuro
 - `js/app.js` – lógica (filtros, vistas, vistos, tema)
 - `data/titulos.json` – títulos (incluye `fase`, `universo` y `poster`)
+- `scripts/traer-posters.js` – trae los pósters desde TMDB (se ejecuta en tu computador)
 - `data/grupos.json` – grupos de colores y sus explicaciones
 
 ## Cómo verla en tu computador
 Abre la carpeta en VS Code, clic derecho en `index.html` → **Open with Live Server**.
 
 ## Pósters
-El campo `poster` de cada título está vacío (`null`): la página muestra un bloque con el color del grupo.
-En la etapa 3, la API traerá los pósters de TMDB.
+Se traen una sola vez con `node scripts/traer-posters.js`, que lee la clave de un archivo `.env` (no se sube a GitHub; ver `.env.example`).
+El script guarda la ruta de cada póster en `data/titulos.json`. Si un título no tiene póster, la página muestra un bloque con el color del grupo.
+Imágenes y datos: TMDB.
 
 ## Etapas
 1. Frontend estático (esta)

@@ -46,6 +46,7 @@ h1 { margin: 0; font-family: var(--fuente-titulo); font-weight: 800; font-size: 
   border: 1px solid var(--linea); border-radius: 999px; padding: .45rem .9rem; cursor: pointer; white-space: nowrap;
 }
 .boton-tema:hover { border-color: var(--tinta); }
+.boton-tema svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; margin-right: .3rem; }
 
 /* --- Pestañas --- */
 .pestanas { display: flex; gap: .25rem; margin-top: 1.25rem; border-bottom: 2px solid var(--tinta); overflow-x: auto; }
@@ -69,12 +70,14 @@ main { padding-block: 1.25rem 2rem; }
 
 /* --- Herramientas (filtros) --- */
 .herramientas {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; align-items: end;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; align-items: end;
   padding: 1rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: 8px;
 }
 .herramientas.una-fila { grid-template-columns: minmax(11rem, 22rem); margin-bottom: 1.25rem; }
 .campo { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; font-weight: 600; color: var(--suave); }
 .campo-busqueda { grid-column: 1 / -1; }
+/* El grupo de 4 botones necesita más espacio: ocupa 2 columnas cuando hay sitio */
+@media (min-width: 48rem) { .campo-ancho { grid-column: span 2; } }
 input[type="search"], select {
   font: inherit; color: var(--tinta); padding: .55rem .6rem;
   background: var(--fondo); border: 1px solid var(--linea); border-radius: 6px;
@@ -82,7 +85,7 @@ input[type="search"], select {
 .segmentos { display: flex; }
 .segmentos button {
   flex: 1; font: inherit; font-weight: 600; color: var(--tinta); background: var(--fondo);
-  border: 1px solid var(--linea); padding: .5rem .4rem; cursor: pointer;
+  border: 1px solid var(--linea); padding: .5rem .4rem; cursor: pointer; white-space: nowrap;
 }
 .segmentos button + button { border-left: 0; }
 .segmentos button:first-child { border-radius: 6px 0 0 6px; }
@@ -171,4 +174,5 @@ input[type="search"], select {
 .mundo .ver { align-self: flex-start; margin-top: auto; font: inherit; font-weight: 600; color: var(--sobre-acento); background: var(--acento); border: 0; border-radius: 6px; padding: .5rem .8rem; cursor: pointer; }
 
 .pie { padding-block: 1rem 2rem; color: var(--suave); font-size: .85rem; }
+.pie a { color: var(--tinta); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
